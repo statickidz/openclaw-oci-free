@@ -1,0 +1,33 @@
+# Copy to terraform.tfvars and set values. Do not commit terraform.tfvars if it contains secrets.
+
+# Required: compartment (use one of these)
+compartment_id   = "ocid1.compartment.oc1..xxxxx"
+# compartment_ocid = "ocid1.compartment.oc1..xxxxx"  # When using Resource Manager, this is often provided by the Console
+
+# Required: SSH public key for instance access
+ssh_public_key   = "ssh-rsa AAAA... your-key"
+
+# Optional: auth for local Terraform (leave empty when using Resource Manager)
+# tenancy_ocid     = "ocid1.tenancy.oc1..xxxxx"
+# user_ocid        = "ocid1.user.oc1..xxxxx"
+# fingerprint      = "xx:xx:..."
+# private_key_path = "~/.oci/oci_api_key.pem"
+
+# Optional: placement and compute
+# region                    = "us-ashburn-1"
+# availability_domain_index = 0
+# instance_shape            = "VM.Standard.E2.1.Micro"  # or VM.Standard.A1.Flex
+# instance_ocpus            = 1
+# instance_memory_gbs       = 6
+# instance_display_name     = "openclaw-free"
+# os_family                 = "Oracle Linux"  # or "Ubuntu"
+# boot_volume_size_gbs      = 50
+
+# Optional: network
+# vcn_cidr           = "10.0.0.0/16"
+# public_subnet_cidr  = "10.0.0.0/24"
+# allowed_ssh_cidr    = "0.0.0.0/0"
+
+# Optional: OpenClaw install at boot
+# install_openclaw       = true
+# openclaw_install_method = "npm"  # or "script"

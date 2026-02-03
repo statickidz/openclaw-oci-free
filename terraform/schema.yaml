@@ -1,0 +1,180 @@
+# OCI Resource Manager schema for OpenClaw Free Tier stack
+# https://docs.oracle.com/en-us/iaas/Content/ResourceManager/Concepts/terraformconfigresourcemanager_topic-schema.htm
+
+title: "OpenClaw on OCI (Always Free)"
+stackDescription: "Deploy a single compute instance for OpenClaw on Oracle Cloud Always Free tier. Configurable shape (E2.1.Micro or A1.Flex), network, and optional cloud-init install of Node.js 22 and OpenClaw."
+schemaVersion: 1.1.0
+version: "1.0"
+locale: "en"
+
+variableGroups:
+  - title: "Placement"
+    visible: true
+    variables:
+      - compartment_ocid
+      - region
+      - availability_domain_index
+
+  - title: "Compute"
+    visible: true
+    variables:
+      - instance_shape
+      - instance_ocpus
+      - instance_memory_gbs
+      - instance_display_name
+      - os_family
+      - boot_volume_size_gbs
+      - ssh_public_key
+
+  - title: "Network"
+    visible: true
+    variables:
+      - vcn_cidr
+      - public_subnet_cidr
+      - allowed_ssh_cidr
+
+  - title: "OpenClaw install"
+    visible: true
+    variables:
+      - install_openclaw
+      - openclaw_install_method
+
+variables:
+  compartment_ocid:
+    type: oci:identity:compartment:id
+    required: true
+    visible: true
+    title: "Compartment"
+    description: "Compartment where the instance and network will be created (Resource Manager provides this when you select a compartment)."
+
+  region:
+    type: oci:identity:region:name
+    required: true
+    visible: true
+    title: "Region"
+    description: "OCI region for the deployment (e.g. us-ashburn-1)."
+
+  availability_domain_index:
+    type: integer
+    required: false
+    default: 0
+    visible: true
+    title: "Availability domain index"
+    description: "Which availability domain to use (0, 1, or 2)."
+
+  instance_shape:
+    type: string
+    required: false
+    default: "VM.Standard.E2.1.Micro"
+    visible: true
+    title: "Instance shape"
+    description: "Always Free: VM.Standard.E2.1.Micro (AMD, 1 GB) or VM.Standard.A1.Flex (Arm)."
+
+  instance_ocpus:
+    type: integer
+    required: false
+    default: 1
+    visible: true
+    title: "OCPUs (A1.Flex only)"
+    description: "Number of OCPUs for A1.Flex (1-4). Ignored for E2.1.Micro."
+
+  instance_memory_gbs:
+    type: integer
+    required: false
+    default: 6
+    visible: true
+    title: "Memory GB (A1.Flex only)"
+    description: "Memory in GB for A1.Flex (max 6 per OCPU, 24 total free). Ignored for E2.1.Micro."
+
+  instance_display_name:
+    type: string
+    required: false
+    default: "openclaw-free"
+    visible: true
+    title: "Instance display name"
+    description: "Display name for the compute instance."
+
+  os_family:
+    type: string
+    required: false
+    default: "Oracle Linux"
+    visible: true
+    title: "Operating system"
+    description: "Oracle Linux or Ubuntu."
+
+  boot_volume_size_gbs:
+    type: integer
+    required: false
+    default: 50
+    visible: true
+    title: "Boot volume size (GB)"
+    description: "Boot volume size. Free tier includes 200 GB total block storage."
+
+  ssh_public_key:
+    type: string
+    required: true
+    visible: true
+    title: "SSH public key"
+    description: "SSH public key for instance access (opc@ for Oracle Linux, ubuntu@ for Ubuntu)."
+
+  vcn_cidr:
+    type: string
+    required: false
+    default: "10.0.0.0/16"
+    visible: true
+    title: "VCN CIDR"
+    description: "CIDR for the VCN (use /16 or larger)."
+
+  public_subnet_cidr:
+    type: string
+    required: false
+    default: "10.0.0.0/24"
+    visible: true
+    title: "Public subnet CIDR"
+    description: "CIDR for the public subnet."
+
+  allowed_ssh_cidr:
+    type: string
+    required: false
+    default: "0.0.0.0/0"
+    visible: true
+    title: "SSH allowed CIDR"
+    description: "CIDR allowed for SSH ingress (restrict to your IP for security)."
+
+  install_openclaw:
+    type: boolean
+    required: false
+    default: true
+    visible: true
+    title: "Install OpenClaw at boot"
+    description: "If true, cloud-init installs Node.js 22 and OpenClaw after first boot."
+
+  openclaw_install_method:
+    type: string
+    required: false
+    default: "npm"
+    visible: true
+    title: "OpenClaw install method"
+    description: "Use 'npm' (global npm install) or 'script' (openclaw.ai install.sh)."
+
+outputs:
+  instance_id:
+    title: "Instance OCID"
+    displayText: "Instance OCID"
+    type: copyableString
+    visible: true
+  instance_public_ip:
+    title: "Instance public IP"
+    displayText: "Instance public IP"
+    type: copyableString
+    visible: true
+  ssh_command:
+    title: "SSH command"
+    displayText: "SSH command"
+    type: copyableString
+    visible: true
+  openclaw_next_steps:
+    title: "OpenClaw next steps"
+    displayText: "OpenClaw next steps"
+    type: copyableString
+    visible: true
