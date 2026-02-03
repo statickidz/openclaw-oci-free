@@ -1,6 +1,6 @@
 #cloud-config
-# OpenClaw bootstrap: Node.js 22 + OpenClaw (optional)
-# OS: ${os_family}, install method: ${openclaw_install_method}
+# OpenClaw bootstrap: Node.js 22 + OpenClaw via install script
+# OS: ${os_family}
 
 package_update: true
 package_upgrade: true
@@ -36,11 +36,7 @@ write_files:
       node -v
       npm -v
 
-      if [ "${openclaw_install_method}" = "script" ]; then
-        curl -fsSL https://openclaw.ai/install.sh | bash
-      else
-        npm install -g openclaw@latest
-      fi
+      curl -fsSL https://openclaw.ai/install.sh | bash
 
       echo "OpenClaw bootstrap finished. Run 'openclaw onboard' after SSH login to configure."
 

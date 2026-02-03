@@ -156,13 +156,3 @@ variable "install_openclaw" {
   default     = true
 }
 
-variable "openclaw_install_method" {
-  type        = string
-  description = "How to install OpenClaw when install_openclaw is true: npm (global npm install) or script (openclaw.ai install.sh)."
-  default     = "npm"
-
-  validation {
-    condition     = contains(["npm", "script"], var.openclaw_install_method)
-    error_message = "openclaw_install_method must be 'npm' or 'script'."
-  }
-}

@@ -54,8 +54,7 @@ locals {
 # -----------------------------------------------------------------------------
 locals {
   cloud_init_script = var.install_openclaw ? templatefile("${path.module}/cloud-init.yaml.tpl", {
-    os_family             = var.os_family
-    openclaw_install_method = var.openclaw_install_method
+    os_family = var.os_family
   }) : ""
 }
 
