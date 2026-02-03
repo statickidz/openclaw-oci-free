@@ -9,6 +9,7 @@ packages:
   - curl
   - ca-certificates
   - gnupg
+  - git
 
 write_files:
   - path: /opt/openclaw-bootstrap.sh
