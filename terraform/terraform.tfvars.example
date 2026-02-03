@@ -20,7 +20,7 @@ ssh_public_key   = "ssh-rsa AAAA... your-key"
 # instance_ocpus            = 1
 # instance_memory_gbs       = 6
 # instance_display_name     = "openclaw-free"
-# os_family                 = "Oracle Linux"  # or "Ubuntu"
+# os_family                 = "Ubuntu"  # or "Oracle Linux"
 # boot_volume_size_gbs      = 50
 
 # Optional: network

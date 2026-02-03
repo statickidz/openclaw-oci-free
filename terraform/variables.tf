@@ -106,12 +106,12 @@ variable "ssh_public_key" {
 
 variable "os_family" {
   type        = string
-  description = "OS for the instance: Oracle Linux or Ubuntu."
-  default     = "Oracle Linux"
+  description = "OS for the instance: Ubuntu or Oracle Linux."
+  default     = "Ubuntu"
 
   validation {
     condition     = contains(["Oracle Linux", "Ubuntu"], var.os_family)
-    error_message = "os_family must be 'Oracle Linux' or 'Ubuntu'."
+    error_message = "os_family must be 'Ubuntu' or 'Oracle Linux'."
   }
 }
 

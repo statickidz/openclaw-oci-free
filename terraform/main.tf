@@ -53,9 +53,7 @@ locals {
 # Cloud-init script (Node 22 + OpenClaw)
 # -----------------------------------------------------------------------------
 locals {
-  cloud_init_script = var.install_openclaw ? templatefile("${path.module}/cloud-init.yaml.tpl", {
-    os_family = var.os_family
-  }) : ""
+  cloud_init_script = var.install_openclaw ? file("${path.module}/cloud-init.yaml.tpl") : ""
 }
 
 # -----------------------------------------------------------------------------

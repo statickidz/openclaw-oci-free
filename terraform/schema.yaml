@@ -96,10 +96,10 @@ variables:
   os_family:
     type: string
     required: false
-    default: "Oracle Linux"
+    default: "Ubuntu"
     visible: true
     title: "Operating system"
-    description: "Oracle Linux or Ubuntu."
+    description: "Ubuntu or Oracle Linux."
 
   boot_volume_size_gbs:
     type: integer
