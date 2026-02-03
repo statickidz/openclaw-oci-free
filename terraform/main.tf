@@ -128,7 +128,7 @@ resource "oci_core_subnet" "public" {
   dns_label                  = "public"
   route_table_id             = oci_core_route_table.public.id
   security_list_ids          = [oci_core_security_list.public.id]
-  prohibit_public_ip_on_vnic  = false
+  prohibit_public_ip_on_vnic = false
 }
 
 # -----------------------------------------------------------------------------
@@ -156,19 +156,19 @@ resource "oci_core_instance" "main" {
   }
 
   create_vnic_details {
-    subnet_id                 = oci_core_subnet.public.id
-    assign_public_ip          = true
-    hostname_label            = var.instance_display_name
-    display_name              = "${var.instance_display_name}-vnic"
-    nsg_ids                   = []
-    private_ip                = null
-    skip_source_dest_check    = false
+    subnet_id              = oci_core_subnet.public.id
+    assign_public_ip       = true
+    hostname_label         = var.instance_display_name
+    display_name           = "${var.instance_display_name}-vnic"
+    nsg_ids                = []
+    private_ip             = null
+    skip_source_dest_check = false
   }
 
   source_details {
-    source_type                = "image"
-    source_id                  = local.image_id
-    boot_volume_size_in_gbs    = var.boot_volume_size_gbs
+    source_type             = "image"
+    source_id               = local.image_id
+    boot_volume_size_in_gbs = var.boot_volume_size_gbs
   }
 
   metadata = merge(

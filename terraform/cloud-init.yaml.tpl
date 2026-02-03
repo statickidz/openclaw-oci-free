@@ -17,6 +17,10 @@ write_files:
       #!/bin/bash
       set -e
       export DEBIAN_FRONTEND=noninteractive
+      export HOME="${HOME:-/root}"
+      export USER="${USER:-root}"
+      export TMPDIR="${TMPDIR:-/tmp}"
+      
       echo "OpenClaw bootstrap: running install script..."
 
       curl -fsSL https://openclaw.ai/install.sh | bash
