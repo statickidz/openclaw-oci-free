@@ -38,11 +38,6 @@ variable "compartment_ocid" {
   type        = string
   description = "OCID of the compartment (Resource Manager injects this as compartment_ocid). Used when compartment_id is empty."
   default     = ""
-
-  validation {
-    condition     = var.compartment_id != "" || var.compartment_ocid != ""
-    error_message = "At least one of compartment_id or compartment_ocid must be set."
-  }
 }
 
 variable "region" {

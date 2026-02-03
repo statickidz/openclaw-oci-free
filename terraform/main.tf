@@ -13,6 +13,13 @@ locals {
 # -----------------------------------------------------------------------------
 data "oci_identity_availability_domains" "ads" {
   compartment_id = local.compartment_id
+
+  lifecycle {
+    precondition {
+      condition     = local.compartment_id != ""
+      error_message = "At least one of compartment_id or compartment_ocid must be set."
+    }
+  }
 }
 
 # Oracle Linux 9 image (compatible with E2.1.Micro and A1.Flex)
