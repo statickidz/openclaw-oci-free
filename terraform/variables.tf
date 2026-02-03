@@ -147,6 +147,12 @@ variable "allowed_ssh_cidr" {
   default     = "0.0.0.0/0"
 }
 
+variable "allowed_ui_cidr" {
+  type        = string
+  description = "CIDR allowed for OpenClaw Control UI (port 18789). Use 0.0.0.0/0 to allow from anywhere, or your IP for security."
+  default     = "0.0.0.0/0"
+}
+
 # -----------------------------------------------------------------------------
 # OpenClaw install (cloud-init)
 # -----------------------------------------------------------------------------

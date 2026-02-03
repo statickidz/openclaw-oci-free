@@ -93,7 +93,7 @@ resource "oci_core_route_table" "public" {
 }
 
 # -----------------------------------------------------------------------------
-# Security list (SSH in, all out)
+# Security list (SSH, OpenClaw Control UI; all out)
 # -----------------------------------------------------------------------------
 resource "oci_core_security_list" "public" {
   compartment_id = local.compartment_id
@@ -107,6 +107,16 @@ resource "oci_core_security_list" "public" {
     tcp_options {
       min = 22
       max = 22
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "6"
+    source      = var.allowed_ui_cidr
+    description = "OpenClaw Control UI"
+    tcp_options {
+      min = 18789
+      max = 18789
     }
   }
 
