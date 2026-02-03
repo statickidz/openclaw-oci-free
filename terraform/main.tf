@@ -43,7 +43,10 @@ data "oci_core_images" "ubuntu" {
 }
 
 locals {
-  image_id = var.os_family == "Ubuntu" ? data.oci_core_images.ubuntu.images[0].id : data.oci_core_images.oracle_linux.images[0].id
+  # Safe lookup: image list can be null when no image matches shape/OS in the region
+  oracle_linux_image_id = try(data.oci_core_images.oracle_linux.images[0].id, null)
+  ubuntu_image_id       = try(data.oci_core_images.ubuntu.images[0].id, null)
+  image_id = var.os_family == "Ubuntu" ? local.ubuntu_image_id : local.oracle_linux_image_id
 }
 
 # -----------------------------------------------------------------------------
@@ -134,6 +137,13 @@ resource "oci_core_instance" "main" {
   availability_domain = data.oci_identity_availability_domains.ads.availability_domains[var.availability_domain_index].name
   shape               = var.instance_shape
   display_name        = var.instance_display_name
+
+  lifecycle {
+    precondition {
+      condition     = local.image_id != null
+      error_message = "No ${var.os_family} image found for shape '${var.instance_shape}' in this region. Try instance_shape = \"VM.Standard.A1.Flex\" (with instance_ocpus = 1, instance_memory_gbs = 6) or a different region (e.g. us-ashburn-1)."
+    }
+  }
 
   dynamic "shape_config" {
     for_each = var.instance_shape == "VM.Standard.A1.Flex" ? [1] : []
