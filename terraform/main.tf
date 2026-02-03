@@ -4,8 +4,6 @@
 locals {
   compartment_id = var.compartment_id != "" ? var.compartment_id : var.compartment_ocid
   prefix         = "openclaw"
-  # Default SSH user: opc for Oracle Linux, ubuntu for Ubuntu
-  ssh_user = var.os_family == "Ubuntu" ? "ubuntu" : "opc"
 }
 
 # -----------------------------------------------------------------------------
@@ -46,7 +44,14 @@ locals {
   # Safe lookup: image list can be null when no image matches shape/OS in the region
   oracle_linux_image_id = try(data.oci_core_images.oracle_linux.images[0].id, null)
   ubuntu_image_id       = try(data.oci_core_images.ubuntu.images[0].id, null)
-  image_id = var.os_family == "Ubuntu" ? local.ubuntu_image_id : local.oracle_linux_image_id
+  # Use chosen OS image, or fall back to the other when the chosen one has no image in this region
+  image_id = (
+    var.os_family == "Ubuntu"
+    ? (local.ubuntu_image_id != null ? local.ubuntu_image_id : local.oracle_linux_image_id)
+    : (local.oracle_linux_image_id != null ? local.oracle_linux_image_id : local.ubuntu_image_id)
+  )
+  # SSH user matches the image actually used (Ubuntu -> ubuntu, Oracle Linux -> opc)
+  ssh_user = (local.ubuntu_image_id != null && local.image_id == local.ubuntu_image_id) ? "ubuntu" : "opc"
 }
 
 # -----------------------------------------------------------------------------
@@ -138,7 +143,7 @@ resource "oci_core_instance" "main" {
   lifecycle {
     precondition {
       condition     = local.image_id != null
-      error_message = "No ${var.os_family} image found for shape '${var.instance_shape}' in this region. Try instance_shape = \"VM.Standard.A1.Flex\" (with instance_ocpus = 1, instance_memory_gbs = 6) or a different region (e.g. us-ashburn-1)."
+      error_message = "No ${var.os_family} image found for shape '${var.instance_shape}' in this region. Try os_family = \"Oracle Linux\" (if you chose Ubuntu), or a different region (e.g. us-ashburn-1)."
     }
   }
 
