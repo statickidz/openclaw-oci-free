@@ -48,7 +48,7 @@ variables:
     description: "OCI region for the deployment (e.g. us-ashburn-1)."
 
   availability_domain_index:
-    type: integer
+    type: number
     required: false
     default: 0
     visible: true
@@ -64,7 +64,7 @@ variables:
     description: "Always Free: VM.Standard.E2.1.Micro (AMD, 1 GB) or VM.Standard.A1.Flex (Arm)."
 
   instance_ocpus:
-    type: integer
+    type: number
     required: false
     default: 1
     visible: true
@@ -72,7 +72,7 @@ variables:
     description: "Number of OCPUs for A1.Flex (1-4). Ignored for E2.1.Micro."
 
   instance_memory_gbs:
-    type: integer
+    type: number
     required: false
     default: 6
     visible: true
@@ -88,7 +88,7 @@ variables:
     description: "Display name for the compute instance."
 
   boot_volume_size_gbs:
-    type: integer
+    type: number
     required: false
     default: 50
     visible: true
