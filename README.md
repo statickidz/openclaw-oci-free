@@ -8,7 +8,7 @@
 
 **Deploy and run [OpenClaw](https://openclaw.ai/) (formerly ClawDBot, MoltBot) on Oracle Cloud Infrastructure (OCI) with one click—fully within the Always Free tier. Self-host OpenClaw on free cloud compute.**
 
-OpenClaw—the open-source AI coding assistant (previously known as ClawDBot and MoltBot)—runs on a single Ubuntu instance with optional one-touch Node.js + OpenClaw install and zero ongoing cost. Use AMD (E2.1.Micro) or Arm (A1.Flex), deploy from the OCI console or Terraform, then SSH in and run `openclaw onboard`.
+OpenClaw—the open-source AI coding assistant (previously known as ClawDBot and MoltBot)—runs on a single Ubuntu instance with optional one-touch OpenClaw install and zero ongoing cost. Use AMD (E2.1.Micro) or Arm (A1.Flex), deploy from the OCI console or Terraform, then SSH in and run `openclaw onboard`.
 
 ---
 
@@ -68,6 +68,15 @@ flowchart LR
 Variables (and optional Resource Manager schema) drive a VCN with an Internet Gateway and public subnet; the instance is created there with a public IP and optional cloud-init for Node.js and OpenClaw.
 
 ## Quick start: Deploy OpenClaw on OCI
+
+### Getting your SSH public key
+
+You’ll need an SSH public key when creating the stack. If you don’t have one yet:
+
+- **Linux / macOS / WSL:** Run `ssh-keygen -t ed25519 -C you@example.com` (or `ssh-keygen -t rsa -b 4096`), accept the default path, then paste the **contents** of `~/.ssh/id_ed25519.pub` (or `~/.ssh/id_rsa.pub`) into the stack’s **SSH public key** field.
+- **Windows (PowerShell):** Run `ssh-keygen -t ed25519 -C you@example.com`; the public key is in `$env:USERPROFILE\.ssh\id_ed25519.pub`. Open that file and copy its contents into the stack.
+
+Use only the single line from the `.pub` file (starts with `ssh-ed25519` or `ssh-rsa`).
 
 ### Option 1: Deploy to Oracle Cloud button
 

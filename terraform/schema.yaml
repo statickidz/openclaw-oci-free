@@ -100,7 +100,7 @@ variables:
     required: true
     visible: true
     title: "SSH public key"
-    description: "SSH public key for instance access (ubuntu user)."
+    description: "SSH public key for instance access (ubuntu user). Generate with ssh-keygen -t ed25519 -C you@example.com, then paste the contents of ~/.ssh/id_ed25519.pub (or id_rsa.pub)."
 
   vcn_cidr:
     type: string
