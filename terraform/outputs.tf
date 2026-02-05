@@ -25,3 +25,8 @@ output "openclaw_next_steps" {
   description = "Next steps after deploy: run openclaw onboard to configure."
   value       = "SSH to the instance (use root for faster openclaw) and run 'openclaw onboard'. Log: /var/log/openclaw-bootstrap.log"
 }
+
+output "watch_install_log" {
+  description = "Command to watch OpenClaw bootstrap progress (run after SSH)."
+  value       = "tail -f /var/log/openclaw-bootstrap.log"
+}

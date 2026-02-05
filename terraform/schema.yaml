@@ -152,3 +152,8 @@ outputs:
     displayText: "OpenClaw next steps"
     type: copyableString
     visible: true
+  watch_install_log:
+    title: "Watch install progress"
+    displayText: "Watch install progress (run after SSH)"
+    type: copyableString
+    visible: true

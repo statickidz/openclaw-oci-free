@@ -88,6 +88,9 @@ Use only the single line from the `.pub` file (starts with `ssh-ed25519` or `ssh
 6. After apply, use the stack outputs for **Instance public IP** and **SSH (ubuntu)** (or **SSH as root**). Then:
    ```bash
    ssh ubuntu@<public-ip>   # or  ssh root@<public-ip>  (openclaw runs faster as root)
+   # Optional: watch the OpenClaw install progress (if cloud-init is still running)
+   tail -f /var/log/openclaw-bootstrap.log
+   # When install is done, configure OpenClaw
    openclaw onboard
    ```
    OpenClaw runs faster when executed as root; prefer `ssh root@<public-ip>` if you can.
