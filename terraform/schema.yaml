@@ -6,6 +6,7 @@ stackDescription: "Deploy a single compute instance for OpenClaw on Oracle Cloud
 schemaVersion: 1.1.0
 version: "1.0"
 locale: "en"
+logoUrl: https://raw.githubusercontent.com/statickidz/openclaw-oci-free/main/logo.svg
 
 variableGroups:
   - title: "Placement"
