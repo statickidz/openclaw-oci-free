@@ -46,4 +46,4 @@ Deploy-time variables and optional Resource Manager schema drive a VCN with an I
 - **VM.Standard.E2.1.Micro**: 1/8 OCPU, 1 GB RAM (up to 2 per tenancy).
 - **VM.Standard.A1.Flex**: 1–4 OCPUs, up to 24 GB total (e.g. 1 OCPU / 6 GB is a good choice for OpenClaw).
 
-After deploy, SSH to the instance and run `openclaw onboard` if you enabled the OpenClaw install at boot. The **Control UI** is at `http://<instance-public-ip>:18789/` (port 18789 is opened by the stack). If OpenClaw only listens on 127.0.0.1, use SSH port forwarding: `ssh -L 18789:127.0.0.1:18789 <user>@<instance-ip>` then open http://127.0.0.1:18789/ locally.
+After deploy, SSH to the instance and run `openclaw onboard` if you enabled the OpenClaw install at boot.

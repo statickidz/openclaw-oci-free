@@ -32,7 +32,6 @@ variableGroups:
       - vcn_cidr
       - public_subnet_cidr
       - allowed_ssh_cidr
-      - allowed_ui_cidr
 
   - title: "OpenClaw install"
     visible: true
@@ -141,14 +140,6 @@ variables:
     title: "SSH allowed CIDR"
     description: "CIDR allowed for SSH ingress (restrict to your IP for security)."
 
-  allowed_ui_cidr:
-    type: string
-    required: false
-    default: "0.0.0.0/0"
-    visible: true
-    title: "Control UI allowed CIDR"
-    description: "CIDR allowed for OpenClaw Control UI on port 18789 (0.0.0.0/0 or your IP)."
-
   install_openclaw:
     type: boolean
     required: false
@@ -171,11 +162,6 @@ outputs:
   ssh_command:
     title: "SSH command"
     displayText: "SSH command"
-    type: copyableString
-    visible: true
-  openclaw_control_ui_url:
-    title: "OpenClaw Control UI"
-    displayText: "OpenClaw Control UI URL"
     type: copyableString
     visible: true
   openclaw_next_steps:
