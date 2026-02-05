@@ -135,13 +135,3 @@ variable "allowed_ssh_cidr" {
   description = "CIDR allowed for SSH ingress (e.g. 0.0.0.0/0 or your IP)."
   default     = "0.0.0.0/0"
 }
-
-# -----------------------------------------------------------------------------
-# OpenClaw install (cloud-init)
-# -----------------------------------------------------------------------------
-variable "install_openclaw" {
-  type        = bool
-  description = "If true, cloud-init will install Node.js 22 and OpenClaw after first boot."
-  default     = true
-}
-

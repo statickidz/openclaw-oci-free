@@ -27,5 +27,3 @@ ssh_public_key   = "ssh-rsa AAAA... your-key"
 # public_subnet_cidr  = "10.0.0.0/24"
 # allowed_ssh_cidr    = "0.0.0.0/0"
 
-# Optional: OpenClaw install at boot (via https://openclaw.ai/install.sh)
-# install_openclaw = true

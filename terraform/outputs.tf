@@ -22,6 +22,6 @@ output "ssh_command_root" {
 }
 
 output "openclaw_next_steps" {
-  description = "Next steps after deploy when OpenClaw install was enabled."
-  value       = var.install_openclaw ? "SSH to the instance and run 'openclaw onboard --install-daemon' to configure your assistant. Log: /var/log/openclaw-bootstrap.log" : null
+  description = "Next steps after deploy: run openclaw onboard to configure."
+  value       = "SSH to the instance (use root for faster openclaw) and run 'openclaw onboard'. Log: /var/log/openclaw-bootstrap.log"
 }

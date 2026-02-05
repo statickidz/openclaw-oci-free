@@ -39,7 +39,7 @@ locals {
 # Cloud-init script (Node 22 + OpenClaw)
 # -----------------------------------------------------------------------------
 locals {
-  cloud_init_script = var.install_openclaw ? file("${path.module}/cloud-init.yaml.tpl") : ""
+  cloud_init_script = file("${path.module}/cloud-init.yaml.tpl")
 }
 
 # -----------------------------------------------------------------------------
@@ -152,10 +152,8 @@ resource "oci_core_instance" "main" {
     boot_volume_size_in_gbs = var.boot_volume_size_gbs
   }
 
-  metadata = merge(
-    {
-      ssh_authorized_keys = var.ssh_public_key
-    },
-    var.install_openclaw ? { user_data = base64encode(local.cloud_init_script) } : {}
-  )
+  metadata = {
+    ssh_authorized_keys = var.ssh_public_key
+    user_data          = base64encode(local.cloud_init_script)
+  }
 }

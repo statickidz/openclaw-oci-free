@@ -32,11 +32,6 @@ variableGroups:
       - public_subnet_cidr
       - allowed_ssh_cidr
 
-  - title: "OpenClaw install"
-    visible: true
-    variables:
-      - install_openclaw
-
 variables:
   compartment_ocid:
     type: oci:identity:compartment:id
@@ -130,14 +125,6 @@ variables:
     visible: true
     title: "SSH allowed CIDR"
     description: "CIDR allowed for SSH ingress (restrict to your IP for security)."
-
-  install_openclaw:
-    type: boolean
-    required: false
-    default: true
-    visible: true
-    title: "Install OpenClaw at boot"
-    description: "If true, cloud-init installs Node.js 22 and OpenClaw via https://openclaw.ai/install.sh after first boot."
 
 outputs:
   instance_id:
