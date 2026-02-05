@@ -1,5 +1,11 @@
 # 🦞 OpenClaw on OCI (Always Free)
 
+<p align="center">
+  <a href="https://openclaw.ai/"><img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/openclaw-logo-text-dark.png" alt="OpenClaw" height="48"/></a>
+  &nbsp;&nbsp;
+  <a href="https://www.oracle.com/cloud/"><img src="https://avatars.githubusercontent.com/u/42632225?s=200&v=4" alt="Oracle Cloud" height="48"/></a>
+</p>
+
 **Deploy and run [OpenClaw](https://openclaw.ai/) (formerly ClawDBot, MoltBot) on Oracle Cloud Infrastructure (OCI) with one click—fully within the Always Free tier. Self-host OpenClaw on free cloud compute.**
 
 OpenClaw—the open-source AI coding assistant (previously known as ClawDBot and MoltBot)—runs on a single Ubuntu instance with optional one-touch Node.js + OpenClaw install and zero ongoing cost. Use AMD (E2.1.Micro) or Arm (A1.Flex), deploy from the OCI console or Terraform, then SSH in and run `openclaw onboard`.
