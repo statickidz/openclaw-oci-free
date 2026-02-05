@@ -151,8 +151,13 @@ outputs:
     type: copyableString
     visible: true
   ssh_command:
-    title: "SSH command"
-    displayText: "SSH command"
+    title: "SSH (ubuntu)"
+    displayText: "SSH (ubuntu)"
+    type: copyableString
+    visible: true
+  ssh_command_root:
+    title: "SSH as root (recommended)"
+    displayText: "SSH as root — OpenClaw runs slow as non-root; otherwise use sudo -i before running openclaw"
     type: copyableString
     visible: true
   openclaw_next_steps:

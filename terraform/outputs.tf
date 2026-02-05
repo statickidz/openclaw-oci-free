@@ -12,8 +12,13 @@ output "instance_public_ip" {
 }
 
 output "ssh_command" {
-  description = "Example SSH command to connect to the instance."
+  description = "SSH as ubuntu user."
   value       = "ssh ${local.ssh_user}@${oci_core_instance.main.public_ip}"
+}
+
+output "ssh_command_root" {
+  description = "SSH as root (recommended for faster openclaw; same key as ubuntu)."
+  value       = "ssh root@${oci_core_instance.main.public_ip}"
 }
 
 output "openclaw_next_steps" {
