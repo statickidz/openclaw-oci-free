@@ -1,6 +1,32 @@
-# OpenClaw on OCI (Always Free)
+# 🦞 OpenClaw on OCI (Always Free)
 
-Deploy [OpenClaw](https://openclaw.ai/) on Oracle Cloud Infrastructure using a single compute instance that stays within **Oracle Always Free** tier.
+**Run [OpenClaw](https://openclaw.ai/) on Oracle Cloud with a single click—staying entirely within the Always Free tier.**
+
+One Ubuntu instance, optional one-touch Node.js + OpenClaw install, and no ongoing cost. Choose AMD (E2.1.Micro) or Arm (A1.Flex) and deploy from the console or your terminal.
+
+---
+
+<p align="center">
+  <a href="https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/abarrioa/openclaw-oci-free/archive/refs/heads/main.zip">
+    <img src="https://oci-resourcemanager-plugin.plugins.oci.oraclecloud.com/latest/deploy-to-oracle-cloud.svg" alt="Deploy to Oracle Cloud" width="200"/>
+  </a>
+</p>
+
+<p align="center">
+  <em>Click the button above → sign in to OCI → pick a compartment and your SSH key → Create. Then SSH in and run <code>openclaw onboard</code>.</em>
+</p>
+
+> **Using a fork?** Edit the deploy link in this README and set <code>zipUrl</code> to your repo’s archive (e.g. <code>https://github.com/YOUR_ORG/openclaw-oci-free/archive/refs/heads/main.zip</code>).
+
+---
+
+## What you get
+
+- **Single compute instance** — Ubuntu 22.04, public IP, SSH access
+- **Always Free–eligible** — VM.Standard.E2.1.Micro (1 GB) or VM.Standard.A1.Flex (1–4 OCPUs, up to 24 GB)
+- **Optional bootstrap** — Cloud-init can install Node.js 22 and OpenClaw at first boot
+- **Minimal network** — VCN, Internet Gateway, one public subnet, security list (SSH in, all out)
+- **Resource Manager–ready** — Use the **Deploy to Oracle Cloud** button or create a stack from the `terraform/` folder
 
 ## Architecture
 
@@ -8,7 +34,7 @@ Deploy [OpenClaw](https://openclaw.ai/) on Oracle Cloud Infrastructure using a s
 flowchart LR
   subgraph config[Deploy-time config]
     Vars[variables.tf]
-    Schema[schema.yaml optional]
+    Schema[schema.yaml]
   end
   subgraph net[Network]
     VCN[VCN]
@@ -17,7 +43,7 @@ flowchart LR
     SL[Security List]
   end
   subgraph compute[Compute]
-    VM[Instance]
+    VM[Ubuntu 22.04]
   end
   config --> net
   config --> compute
@@ -27,23 +53,92 @@ flowchart LR
   Subnet --> VM
 ```
 
-Deploy-time variables and optional Resource Manager schema drive a VCN with an Internet Gateway and public subnet; the compute instance is created in that subnet with a public IP and optional cloud-init to install Node.js and OpenClaw.
+Variables (and optional Resource Manager schema) drive a VCN with an Internet Gateway and public subnet; the instance is created there with a public IP and optional cloud-init for Node.js and OpenClaw.
 
 ## Quick start
 
-- **OCI Resource Manager**: Create a stack from the [`terraform/`](terraform/) directory (zip or Git), configure variables (compartment, SSH key, optional shape and install options), then Plan and Apply. See [terraform/README.md](terraform/README.md).
-- **Local Terraform**: `cd terraform`, copy `terraform.tfvars.example` to `terraform.tfvars`, set `compartment_id` (or `compartment_ocid`) and `ssh_public_key`, then `terraform init && terraform plan && terraform apply`.
+### Option 1: Deploy to Oracle Cloud button
+
+1. Click **[Deploy to Oracle Cloud](https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/abarrioa/openclaw-oci-free/archive/refs/heads/main.zip)** above.
+2. Sign in to Oracle Cloud if prompted.
+3. Name the stack, choose a **compartment**, and (if asked) set **Terraform working directory** to `terraform` so the stack uses the correct folder from the repo zip.
+4. Click **Next**, set **SSH public key** and any other variables (shape, region, etc.), then **Next** → **Create**.
+5. If you left **Run apply** enabled, the job will run automatically; otherwise run **Apply** from the stack page.
+6. After apply, use the stack outputs for **Instance public IP** and **SSH (ubuntu)** (or **SSH as root**). Then:
+   ```bash
+   ssh ubuntu@<public-ip>   # or  ssh root@<public-ip>  (openclaw runs faster as root)
+   openclaw onboard
+   ```
+   OpenClaw runs faster when executed as root; prefer `ssh root@<public-ip>` if you can.
+
+### Option 2: OCI Resource Manager (manual stack)
+
+1. In OCI Console: **Resource Manager** → **Stacks** → **Create Stack**.
+2. Choose **My configuration** → **Zip file**, and provide a zip of the **terraform** directory (or use the repo zip and set working directory to `terraform`).
+3. Configure variables (compartment, SSH key, shape, region, etc.), then **Plan** and **Apply**.
+4. Use the outputs for SSH and run `openclaw onboard` on the instance.
+
+### Option 3: Local Terraform
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+# Edit terraform.tfvars: set compartment_id (or compartment_ocid) and ssh_public_key
+terraform init
+terraform plan
+terraform apply
+```
+
+Then SSH to the instance and run `openclaw onboard`.
+
+## Always Free shapes
+
+| Shape | Type | Specs | Notes |
+|-------|------|--------|--------|
+| **VM.Standard.E2.1.Micro** | AMD | 1/8 OCPU, 1 GB RAM | Up to 2 per tenancy |
+| **VM.Standard.A1.Flex** | Arm | 1–4 OCPUs, up to 24 GB total | e.g. 1 OCPU / 6 GB is a good default for OpenClaw |
+
+Free tier also includes 200 GB total block storage; the default boot volume is 50 GB.
+
+## After deploy
+
+- **SSH**: Use the `ssh_command` or `ssh_command_root` output (e.g. `ssh ubuntu@<ip>` or `ssh root@<ip>`). Root is recommended for running OpenClaw.
+- **OpenClaw**: If cloud-init ran the install, SSH in and run:
+  ```bash
+  openclaw onboard
+  ```
+- **Bootstrap log**: `/var/log/openclaw-bootstrap.log` on the instance.
+
+## Configuration
+
+Key variables (see `terraform/variables.tf` and `terraform/terraform.tfvars.example`):
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `compartment_id` / `compartment_ocid` | Compartment for resources | (required) |
+| `region` | OCI region | `us-ashburn-1` |
+| `instance_shape` | `VM.Standard.E2.1.Micro` or `VM.Standard.A1.Flex` | `VM.Standard.E2.1.Micro` |
+| `instance_ocpus` | OCPUs for A1.Flex (1–4) | `1` |
+| `instance_memory_gbs` | Memory for A1.Flex (GB) | `6` |
+| `ssh_public_key` | SSH public key for `ubuntu` (and root) | (required) |
+| `allowed_ssh_cidr` | CIDR allowed for SSH | `0.0.0.0/0` (restrict in production) |
+
+Resource Manager uses `schema.yaml` to group and validate variables in the console.
 
 ## What’s in this repo
 
 | Path | Description |
-|------|--------------|
-| [terraform/](terraform/) | OCI Resource Manager–compatible Terraform stack: VCN, public subnet, one compute instance, optional cloud-init for Node.js 22 and OpenClaw |
-| [.claude/skills/](.claude/skills/) | OCI and OpenClaw-related skills and references |
+|------|-------------|
+| [terraform/](terraform/) | Terraform stack: VCN, public subnet, one compute instance, optional cloud-init (Node.js 22 + OpenClaw) |
+| [terraform/schema.yaml](terraform/schema.yaml) | OCI Resource Manager schema for the stack UI |
+| [.agents/skills/](.agents/skills/) | OCI and OpenClaw-related skills and references |
 
-## Always Free shapes
+## Requirements
 
-- **VM.Standard.E2.1.Micro**: 1/8 OCPU, 1 GB RAM (up to 2 per tenancy).
-- **VM.Standard.A1.Flex**: 1–4 OCPUs, up to 24 GB total (e.g. 1 OCPU / 6 GB is a good choice for OpenClaw).
+- **OCI**: Tenancy with permission to create VCNs, subnets, and compute instances in the chosen compartment
+- **Terraform**: >= 1.0 and [OCI provider](https://registry.terraform.io/providers/oracle/oci/latest) ~> 5.0 (for local runs)
+- **SSH key**: A key pair for instance access (public key in variables, private key on your machine)
 
-After deploy, SSH to the instance and run `openclaw onboard` if you enabled the OpenClaw install at boot.
+## License
+
+See [LICENSE](LICENSE) in this repository (if present). The Terraform code and docs here are provided as-is for use with [OpenClaw](https://openclaw.ai/) and Oracle Cloud Always Free.
