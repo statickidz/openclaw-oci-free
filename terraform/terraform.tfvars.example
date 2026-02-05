@@ -26,3 +26,4 @@ ssh_public_key   = "ssh-rsa AAAA... your-key"
 # vcn_cidr           = "10.0.0.0/16"
 # public_subnet_cidr  = "10.0.0.0/24"
 # allowed_ssh_cidr    = "0.0.0.0/0"
+

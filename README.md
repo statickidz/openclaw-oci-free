@@ -22,6 +22,8 @@ OpenClaw—the open-source AI coding assistant (previously known as ClawDBot and
   <em>Click the button above → sign in to OCI → pick a compartment and your SSH key → Create. Then SSH in and run <code>openclaw onboard</code>.</em>
 </p>
 
+> **Using a fork?** Edit the deploy link in this README and set <code>zipUrl</code> to your repo’s archive (e.g. <code>https://github.com/YOUR_ORG/openclaw-oci-free/archive/refs/heads/main.zip</code>).
+
 ---
 
 ## About OpenClaw on Oracle Cloud
@@ -36,7 +38,7 @@ This repository provides **Infrastructure as Code (Terraform)** to run **OpenCla
 - **Always Free–eligible** — VM.Standard.E2.1.Micro (1 GB) or VM.Standard.A1.Flex (1–4 OCPUs, up to 24 GB)
 - **Optional bootstrap** — Cloud-init can install Node.js 22 and OpenClaw at first boot
 - **Minimal network** — VCN, Internet Gateway, one public subnet, security list (SSH in, all out)
-- **Resource Manager–ready** — Use the **Deploy to Oracle Cloud** button or create a stack from this repo (Terraform files at root)
+- **Resource Manager–ready** — Use the **Deploy to Oracle Cloud** button or create a stack from the `terraform/` folder
 
 ## Architecture
 
@@ -71,12 +73,12 @@ Variables (and optional Resource Manager schema) drive a VCN with an Internet Ga
 
 1. Click **[Deploy to Oracle Cloud](https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/statickidz/openclaw-oci-free/archive/refs/heads/main.zip)** above.
 2. Sign in to Oracle Cloud if prompted.
-3. Name the stack, choose a **compartment**, and leave the Terraform working directory empty (or `.`) so the stack uses the repo root.
+3. Name the stack, choose a **compartment**, and (if asked) set **Terraform working directory** to `terraform` so the stack uses the correct folder from the repo zip.
 4. Click **Next**, set **SSH public key** and any other variables (shape, region, etc.), then **Next** → **Create**.
 5. If you left **Run apply** enabled, the job will run automatically; otherwise run **Apply** from the stack page.
 6. After apply, use the stack outputs for **Instance public IP** and **SSH (ubuntu)** (or **SSH as root**). Then:
    ```bash
-   ssh ubuntu@<public-ip>   # or  ssh root@<public-ip>  (openclaw runs faster as root for some reason)
+   ssh ubuntu@<public-ip>   # or  ssh root@<public-ip>  (openclaw runs faster as root)
    openclaw onboard
    ```
    OpenClaw runs faster when executed as root; prefer `ssh root@<public-ip>` if you can.
@@ -84,13 +86,14 @@ Variables (and optional Resource Manager schema) drive a VCN with an Internet Ga
 ### Option 2: OCI Resource Manager (manual stack)
 
 1. In OCI Console: **Resource Manager** → **Stacks** → **Create Stack**.
-2. Choose **My configuration** → **Zip file**, and provide a zip of this repo (Terraform and schema are in the root).
+2. Choose **My configuration** → **Zip file**, and provide a zip of the **terraform** directory (or use the repo zip and set working directory to `terraform`).
 3. Configure variables (compartment, SSH key, shape, region, etc.), then **Plan** and **Apply**.
 4. Use the outputs for SSH and run `openclaw onboard` on the instance.
 
 ### Option 3: Local Terraform
 
 ```bash
+cd terraform
 cp terraform.tfvars.example terraform.tfvars
 # Edit terraform.tfvars: set compartment_id (or compartment_ocid) and ssh_public_key
 terraform init
@@ -128,7 +131,7 @@ For detailed information about the free tier, see [OCI Free Tier](https://www.or
 
 ## Configuration
 
-Key variables (see `variables.tf` and `terraform.tfvars.example`):
+Key variables (see `terraform/variables.tf` and `terraform/terraform.tfvars.example`):
 
 | Variable | Description | Default |
 |----------|-------------|---------|
@@ -146,8 +149,8 @@ Resource Manager uses `schema.yaml` to group and validate variables in the conso
 
 | Path | Description |
 |------|-------------|
-| `main.tf`, `variables.tf`, `outputs.tf`, `provider.tf` | Terraform stack for OpenClaw on OCI: VCN, public subnet, one compute instance, optional cloud-init (Node.js 22 + OpenClaw) |
-| [schema.yaml](schema.yaml) | OCI Resource Manager schema for the stack UI |
+| [terraform/](terraform/) | Terraform stack for OpenClaw on OCI: VCN, public subnet, one compute instance, optional cloud-init (Node.js 22 + OpenClaw) |
+| [terraform/schema.yaml](terraform/schema.yaml) | OCI Resource Manager schema for the stack UI |
 | [.agents/skills/](.agents/skills/) | OCI and OpenClaw-related skills and references |
 
 ## Requirements
