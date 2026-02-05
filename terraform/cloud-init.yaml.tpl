@@ -1,5 +1,7 @@
 #cloud-config
-# OpenClaw bootstrap via install script; 2GB swap file
+# OpenClaw bootstrap; 2GB swap; root SSH allowed (disable_root: false so cloud-init does not add "login as ubuntu" restriction to root)
+
+disable_root: false
 
 package_update: true
 package_upgrade: true
@@ -33,17 +35,19 @@ write_files:
     content: |
       #!/bin/bash
       set -e
-      # Add ubuntu SSH authorized keys to root so root login works with the same key
+      # Wait for cloud-init to finish injecting ubuntu's keys (disable_root: false set above)
+      for i in 1 2 3 4 5 6 7 8 9 10; do
+        [ -f /home/ubuntu/.ssh/authorized_keys ] && break
+        sleep 3
+      done
       mkdir -p /root/.ssh
       if [ -f /home/ubuntu/.ssh/authorized_keys ]; then
         cp /home/ubuntu/.ssh/authorized_keys /root/.ssh/
         chown root:root /root/.ssh/authorized_keys
         chmod 600 /root/.ssh/authorized_keys
       fi
-      # Ubuntu user can sudo without password (openclaw runs faster as root)
       echo "ubuntu ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/90-ubuntu-nopasswd
       chmod 440 /etc/sudoers.d/90-ubuntu-nopasswd
-      # Ensure OpenSSH server is installed and permit root login
       apt-get install -y openssh-server
       sed -i 's/^#*PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
       systemctl restart ssh
