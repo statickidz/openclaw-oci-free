@@ -22,7 +22,6 @@ variableGroups:
       - instance_ocpus
       - instance_memory_gbs
       - instance_display_name
-      - os_family
       - boot_volume_size_gbs
       - ssh_public_key
 
@@ -93,14 +92,6 @@ variables:
     title: "Instance display name"
     description: "Display name for the compute instance."
 
-  os_family:
-    type: string
-    required: false
-    default: "Ubuntu"
-    visible: true
-    title: "Operating system"
-    description: "Ubuntu or Oracle Linux."
-
   boot_volume_size_gbs:
     type: integer
     required: false
@@ -114,7 +105,7 @@ variables:
     required: true
     visible: true
     title: "SSH public key"
-    description: "SSH public key for instance access (opc@ for Oracle Linux, ubuntu@ for Ubuntu)."
+    description: "SSH public key for instance access (ubuntu user)."
 
   vcn_cidr:
     type: string

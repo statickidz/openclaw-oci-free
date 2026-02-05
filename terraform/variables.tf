@@ -101,18 +101,7 @@ variable "instance_display_name" {
 
 variable "ssh_public_key" {
   type        = string
-  description = "SSH public key for instance access (opc@ for Oracle Linux, ubuntu@ for Ubuntu)."
-}
-
-variable "os_family" {
-  type        = string
-  description = "OS for the instance: Ubuntu or Oracle Linux."
-  default     = "Ubuntu"
-
-  validation {
-    condition     = contains(["Oracle Linux", "Ubuntu"], var.os_family)
-    error_message = "os_family must be 'Ubuntu' or 'Oracle Linux'."
-  }
+  description = "SSH public key for instance access (ubuntu user)."
 }
 
 variable "boot_volume_size_gbs" {

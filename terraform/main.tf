@@ -20,16 +20,6 @@ data "oci_identity_availability_domains" "ads" {
   }
 }
 
-# Oracle Linux 9 image (compatible with E2.1.Micro and A1.Flex)
-data "oci_core_images" "oracle_linux" {
-  compartment_id           = local.compartment_id
-  operating_system         = "Oracle Linux"
-  operating_system_version = "9"
-  shape                    = var.instance_shape
-  sort_by                  = "TIMECREATED"
-  sort_order               = "DESC"
-}
-
 # Ubuntu 22.04 image
 data "oci_core_images" "ubuntu" {
   compartment_id           = local.compartment_id
@@ -41,17 +31,8 @@ data "oci_core_images" "ubuntu" {
 }
 
 locals {
-  # Safe lookup: image list can be null when no image matches shape/OS in the region
-  oracle_linux_image_id = try(data.oci_core_images.oracle_linux.images[0].id, null)
-  ubuntu_image_id       = try(data.oci_core_images.ubuntu.images[0].id, null)
-  # Use chosen OS image, or fall back to the other when the chosen one has no image in this region
-  image_id = (
-    var.os_family == "Ubuntu"
-    ? (local.ubuntu_image_id != null ? local.ubuntu_image_id : local.oracle_linux_image_id)
-    : (local.oracle_linux_image_id != null ? local.oracle_linux_image_id : local.ubuntu_image_id)
-  )
-  # SSH user matches the image actually used (Ubuntu -> ubuntu, Oracle Linux -> opc)
-  ssh_user = (local.ubuntu_image_id != null && local.image_id == local.ubuntu_image_id) ? "ubuntu" : "opc"
+  image_id  = try(data.oci_core_images.ubuntu.images[0].id, null)
+  ssh_user  = "ubuntu"
 }
 
 # -----------------------------------------------------------------------------
@@ -143,7 +124,7 @@ resource "oci_core_instance" "main" {
   lifecycle {
     precondition {
       condition     = local.image_id != null
-      error_message = "No ${var.os_family} image found for shape '${var.instance_shape}' in this region. Try os_family = \"Oracle Linux\" (if you chose Ubuntu), or a different region (e.g. us-ashburn-1)."
+      error_message = "No Ubuntu 22.04 image found for shape '${var.instance_shape}' in this region. Try a different region (e.g. us-ashburn-1) or availability_domain_index (0, 1, 2)."
     }
   }
 
