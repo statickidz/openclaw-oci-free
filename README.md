@@ -22,8 +22,6 @@ OpenClaw—the open-source AI coding assistant (previously known as ClawDBot and
   <em>Click the button above → sign in to OCI → pick a compartment and your SSH key → Create. Then SSH in and run <code>openclaw onboard</code>.</em>
 </p>
 
-> **Using a fork?** Edit the deploy link in this README and set <code>zipUrl</code> to your repo’s archive (e.g. <code>https://github.com/YOUR_ORG/openclaw-oci-free/archive/refs/heads/main.zip</code>).
-
 ---
 
 ## About OpenClaw on Oracle Cloud
@@ -78,7 +76,7 @@ Variables (and optional Resource Manager schema) drive a VCN with an Internet Ga
 5. If you left **Run apply** enabled, the job will run automatically; otherwise run **Apply** from the stack page.
 6. After apply, use the stack outputs for **Instance public IP** and **SSH (ubuntu)** (or **SSH as root**). Then:
    ```bash
-   ssh ubuntu@<public-ip>   # or  ssh root@<public-ip>  (openclaw runs faster as root)
+   ssh ubuntu@<public-ip>   # or  ssh root@<public-ip>  (openclaw runs faster as root for some reason)
    openclaw onboard
    ```
    OpenClaw runs faster when executed as root; prefer `ssh root@<public-ip>` if you can.
