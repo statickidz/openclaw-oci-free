@@ -58,7 +58,7 @@ variables:
   instance_shape:
     type: string
     required: false
-    default: "VM.Standard.E2.1.Micro"
+    default: "VM.Standard.A1.Flex"
     visible: true
     title: "Instance shape"
     description: "Always Free: VM.Standard.E2.1.Micro (AMD, 1 GB) or VM.Standard.A1.Flex (Arm)."

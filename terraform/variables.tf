@@ -63,7 +63,7 @@ variable "availability_domain_index" {
 variable "instance_shape" {
   type        = string
   description = "Compute shape. Use VM.Standard.E2.1.Micro (Always Free AMD) or VM.Standard.A1.Flex (Always Free Arm)."
-  default     = "VM.Standard.E2.1.Micro"
+  default     = "VM.Standard.A1.Flex"
 
   validation {
     condition     = contains(["VM.Standard.E2.1.Micro", "VM.Standard.A1.Flex"], var.instance_shape)
