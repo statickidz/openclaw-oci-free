@@ -1,5 +1,5 @@
 ---
-name: open-claw-config
+name: openclaw-config
 description: Manage OpenClaw bot configuration - channels, agents, security, and autopilot settings
 version: 3.0.0
 ---
