@@ -106,6 +106,14 @@ Then SSH to the instance and run `openclaw onboard`.
 
 Free tier also includes 200 GB total block storage; the default boot volume is 50 GB.
 
+### OCI Free Tier overview
+
+Oracle Cloud Infrastructure (OCI) offers a **Free Tier** with resources ideal for light workloads, such as the VM.Standard.E2.1.Micro instance. These resources are free as long as usage remains within the limits.
+
+For detailed information about the free tier, see [OCI Free Tier](https://www.oracle.com/cloud/free/).
+
+> **Note:** Free Tier instances are subject to availability, and you might encounter "Out of Capacity" errors. To bypass this, upgrade to a paid account. This keeps your free-tier benefits but removes the capacity limitations, ensuring access to higher-tier resources if needed.
+
 ## After deploy
 
 - **SSH**: Use the `ssh_command` or `ssh_command_root` output (e.g. `ssh ubuntu@<ip>` or `ssh root@<ip>`). Root is recommended for running OpenClaw.
