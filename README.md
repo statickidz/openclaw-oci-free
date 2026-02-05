@@ -7,7 +7,7 @@ One Ubuntu instance, optional one-touch Node.js + OpenClaw install, and no ongoi
 ---
 
 <p align="center">
-  <a href="https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/abarrioa/openclaw-oci-free/archive/refs/heads/main.zip">
+  <a href="https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/statickidz/openclaw-oci-free/archive/refs/heads/main.zip">
     <img src="https://oci-resourcemanager-plugin.plugins.oci.oraclecloud.com/latest/deploy-to-oracle-cloud.svg" alt="Deploy to Oracle Cloud" width="200"/>
   </a>
 </p>
@@ -59,7 +59,7 @@ Variables (and optional Resource Manager schema) drive a VCN with an Internet Ga
 
 ### Option 1: Deploy to Oracle Cloud button
 
-1. Click **[Deploy to Oracle Cloud](https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/abarrioa/openclaw-oci-free/archive/refs/heads/main.zip)** above.
+1. Click **[Deploy to Oracle Cloud](https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/statickidz/openclaw-oci-free/archive/refs/heads/main.zip)** above.
 2. Sign in to Oracle Cloud if prompted.
 3. Name the stack, choose a **compartment**, and (if asked) set **Terraform working directory** to `terraform` so the stack uses the correct folder from the repo zip.
 4. Click **Next**, set **SSH public key** and any other variables (shape, region, etc.), then **Next** → **Create**.
