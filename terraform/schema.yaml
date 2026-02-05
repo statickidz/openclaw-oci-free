@@ -3,7 +3,7 @@
 
 title: "OpenClaw on OCI (Always Free)"
 stackDescription: "Deploy a single compute instance for OpenClaw on Oracle Cloud Always Free tier. Configurable shape (E2.1.Micro or A1.Flex), network, and optional cloud-init install of Node.js 22 and OpenClaw."
-schemaVersion: "1.1.0"
+schemaVersion: 1.1.0
 version: "1.0"
 locale: "en"
 
@@ -129,21 +129,26 @@ variables:
 outputs:
   instance_id:
     title: "Instance OCID"
+    displayText: "Instance OCID"
     type: copyableString
     visible: true
   instance_public_ip:
     title: "Instance public IP"
+    displayText: "Instance public IP"
     type: copyableString
     visible: true
   ssh_command:
     title: "SSH (ubuntu)"
+    displayText: "SSH (ubuntu)"
     type: copyableString
     visible: true
   ssh_command_root:
     title: "SSH as root (recommended)"
+    displayText: "SSH as root — OpenClaw runs slow as non-root; otherwise use sudo -i before running openclaw"
     type: copyableString
     visible: true
   openclaw_next_steps:
     title: "OpenClaw next steps"
+    displayText: "OpenClaw next steps"
     type: copyableString
     visible: true
