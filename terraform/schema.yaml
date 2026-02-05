@@ -2,11 +2,10 @@
 # https://docs.oracle.com/en-us/iaas/Content/ResourceManager/Concepts/terraformconfigresourcemanager_topic-schema.htm
 
 title: "OpenClaw on OCI (Always Free)"
-stackDescription: "Deploy a single compute instance for OpenClaw on Oracle Cloud Always Free tier. Configurable shape (E2.1.Micro or A1.Flex), network, and optional cloud-init install of Node.js 22 and OpenClaw."
+stackDescription: "Deploy a single compute instance for OpenClaw on Oracle Cloud Always Free tier. Configurable shape (E2.1.Micro or A1.Flex), network, and optional cloud-init install of OpenClaw."
 schemaVersion: 1.1.0
 version: "1.0"
 locale: "en"
-logoUrl: https://raw.githubusercontent.com/statickidz/openclaw-oci-free/main/logo.png
 
 variableGroups:
   - title: "Placement"
