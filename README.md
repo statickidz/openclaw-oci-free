@@ -157,6 +157,8 @@ Key variables (see `terraform/variables.tf` and `terraform/terraform.tfvars.exam
 
 Resource Manager uses `schema.yaml` to group and validate variables in the console.
 
+**If you see** *"No Ubuntu 22.04 image found for shape ... in this region"*: set **region** to one that supports your shape (e.g. `us-ashburn-1`) in your stack variables or `terraform.tfvars`. For VM.Standard.A1.Flex, `us-ashburn-1` is a known-working region.
+
 ## What’s in this repo
 
 | Path | Description |

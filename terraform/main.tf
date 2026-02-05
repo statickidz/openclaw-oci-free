@@ -20,12 +20,13 @@ data "oci_identity_availability_domains" "ads" {
   }
 }
 
-# Ubuntu 22.04 image
+# Ubuntu 22.04 image (query tenancy root so platform images are visible; fallback to compartment when tenancy_ocid not set)
 data "oci_core_images" "ubuntu" {
-  compartment_id           = local.compartment_id
+  compartment_id           = var.tenancy_ocid != "" ? var.tenancy_ocid : local.compartment_id
   operating_system         = "Canonical Ubuntu"
   operating_system_version = "22.04"
   shape                    = var.instance_shape
+  state                    = "AVAILABLE"
   sort_by                  = "TIMECREATED"
   sort_order               = "DESC"
 }
@@ -124,7 +125,7 @@ resource "oci_core_instance" "main" {
   lifecycle {
     precondition {
       condition     = local.image_id != null
-      error_message = "No Ubuntu 22.04 image found for shape '${var.instance_shape}' in this region. Try a different region (e.g. us-ashburn-1) or availability_domain_index (0, 1, 2)."
+      error_message = "No Ubuntu 22.04 image found for shape '${var.instance_shape}' in this region. Set region to one that supports this shape (e.g. region = \"us-ashburn-1\") in terraform.tfvars or your stack variables, or try availability_domain_index 0, 1, or 2."
     }
   }
 
