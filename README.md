@@ -1,14 +1,14 @@
 # 🦞 OpenClaw on OCI (Always Free)
 
-**Run [OpenClaw](https://openclaw.ai/) on Oracle Cloud with a single click—staying entirely within the Always Free tier.**
+**Deploy and run [OpenClaw](https://openclaw.ai/) (formerly ClawDBot, MoltBot) on Oracle Cloud Infrastructure (OCI) with one click—fully within the Always Free tier. Self-host OpenClaw on free cloud compute.**
 
-One Ubuntu instance, optional one-touch Node.js + OpenClaw install, and no ongoing cost. Choose AMD (E2.1.Micro) or Arm (A1.Flex) and deploy from the console or your terminal.
+OpenClaw—the open-source AI coding assistant (previously known as ClawDBot and MoltBot)—runs on a single Ubuntu instance with optional one-touch Node.js + OpenClaw install and zero ongoing cost. Use AMD (E2.1.Micro) or Arm (A1.Flex), deploy from the OCI console or Terraform, then SSH in and run `openclaw onboard`.
 
 ---
 
 <p align="center">
   <a href="https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/statickidz/openclaw-oci-free/archive/refs/heads/main.zip">
-    <img src="https://oci-resourcemanager-plugin.plugins.oci.oraclecloud.com/latest/deploy-to-oracle-cloud.svg" alt="Deploy to Oracle Cloud" width="200"/>
+    <img src="https://oci-resourcemanager-plugin.plugins.oci.oraclecloud.com/latest/deploy-to-oracle-cloud.svg" alt="Deploy OpenClaw to Oracle Cloud (OCI Always Free)" width="200"/>
   </a>
 </p>
 
@@ -17,6 +17,12 @@ One Ubuntu instance, optional one-touch Node.js + OpenClaw install, and no ongoi
 </p>
 
 > **Using a fork?** Edit the deploy link in this README and set <code>zipUrl</code> to your repo’s archive (e.g. <code>https://github.com/YOUR_ORG/openclaw-oci-free/archive/refs/heads/main.zip</code>).
+
+---
+
+## About OpenClaw on Oracle Cloud
+
+This repository provides **Infrastructure as Code (Terraform)** to run **OpenClaw** (formerly **ClawDBot**, **MoltBot**) on **Oracle Cloud Always Free**—ideal for self-hosting an AI coding assistant on free-tier VMs. Keywords: *OpenClaw, ClawDBot, MoltBot, OCI, Oracle Cloud, Always Free, Terraform, deploy OpenClaw, self-host OpenClaw.*
 
 ---
 
@@ -55,7 +61,7 @@ flowchart LR
 
 Variables (and optional Resource Manager schema) drive a VCN with an Internet Gateway and public subnet; the instance is created there with a public IP and optional cloud-init for Node.js and OpenClaw.
 
-## Quick start
+## Quick start: Deploy OpenClaw on OCI
 
 ### Option 1: Deploy to Oracle Cloud button
 
@@ -129,7 +135,7 @@ Resource Manager uses `schema.yaml` to group and validate variables in the conso
 
 | Path | Description |
 |------|-------------|
-| [terraform/](terraform/) | Terraform stack: VCN, public subnet, one compute instance, optional cloud-init (Node.js 22 + OpenClaw) |
+| [terraform/](terraform/) | Terraform stack for OpenClaw on OCI: VCN, public subnet, one compute instance, optional cloud-init (Node.js 22 + OpenClaw) |
 | [terraform/schema.yaml](terraform/schema.yaml) | OCI Resource Manager schema for the stack UI |
 | [.agents/skills/](.agents/skills/) | OCI and OpenClaw-related skills and references |
 
@@ -141,4 +147,4 @@ Resource Manager uses `schema.yaml` to group and validate variables in the conso
 
 ## License
 
-See [LICENSE](LICENSE) in this repository (if present). The Terraform code and docs here are provided as-is for use with [OpenClaw](https://openclaw.ai/) and Oracle Cloud Always Free.
+See [LICENSE](LICENSE) in this repository (if present). The Terraform code and docs here are provided as-is for use with [OpenClaw](https://openclaw.ai/) (ClawDBot / MoltBot) and Oracle Cloud Infrastructure Always Free.
