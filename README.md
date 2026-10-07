@@ -1,10 +1,4 @@
-# 🦞 OpenClaw on OCI (Always Free)
-
-<p align="center">
-  <a href="https://openclaw.ai/"><img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/openclaw-logo-text-dark.png" alt="OpenClaw" height="48"/></a>
-  &nbsp;&nbsp;
-  <a href="https://www.oracle.com/cloud/"><img src="https://avatars.githubusercontent.com/u/42632225?s=200&v=4" alt="Oracle Cloud" height="48"/></a>
-</p>
+# 🦞 <a href="https://www.oracle.com/cloud/"><img src="https://avatars.githubusercontent.com/u/42632225?s=200&v=4" alt="Oracle Cloud" height="30"/></a> OpenClaw on OCI (Always Free)
 
 **Deploy and run [OpenClaw](https://openclaw.ai/) (formerly ClawDBot, MoltBot) on Oracle Cloud Infrastructure (OCI) with one click—fully within the Always Free tier. Self-host OpenClaw on free cloud compute.**
 
